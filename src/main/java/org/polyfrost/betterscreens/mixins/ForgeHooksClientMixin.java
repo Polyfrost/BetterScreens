@@ -1,5 +1,8 @@
+//#if FORGE
 package org.polyfrost.betterscreens.mixins;
 
+import dev.deftu.omnicore.api.client.OmniClient;
+import dev.deftu.omnicore.api.client.player.OmniClientPlayer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.ScaledResolution;
@@ -28,7 +31,7 @@ public class ForgeHooksClientMixin {
 
     @Inject(method = "drawScreen", at = @At("HEAD"), remap = false)
     private static void patcher$modifyScaleHead(GuiScreen screen, int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
-        if (Minecraft.getMinecraft().thePlayer != null && screen instanceof GuiContainer) {
+        if (OmniClient.getPlayer() != null && screen instanceof GuiContainer) {
             GL11.glGetFloat(GL11.GL_PROJECTION_MATRIX, patcher$projectionMatrixOld);
             GL11.glGetFloat(GL11.GL_MODELVIEW_MATRIX, patcher$modelViewMatrixOld);
 
@@ -46,7 +49,7 @@ public class ForgeHooksClientMixin {
 
     @Inject(method = "drawScreen", at = @At("RETURN"), remap = false)
     private static void patcher$modifyScaleReturn(GuiScreen screen, int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
-        if (Minecraft.getMinecraft().thePlayer != null && screen instanceof GuiContainer) {
+        if (OmniClient.getPlayer() != null && screen instanceof GuiContainer) {
             ResolutionHelper.setScaleOverride(-1);
             GlStateManager.matrixMode(GL11.GL_PROJECTION);
             GL11.glLoadMatrix(patcher$projectionMatrixOld);
@@ -58,7 +61,7 @@ public class ForgeHooksClientMixin {
     @ModifyVariable(method = "drawScreen", at = @At("HEAD"), ordinal = 0, remap = false)
     private static int patcher$modifyX(int mouseX) {
         Minecraft mc = Minecraft.getMinecraft();
-        if (mc.thePlayer != null && mc.currentScreen instanceof GuiContainer) {
+        if (OmniClient.getPlayer() != null && mc.currentScreen instanceof GuiContainer) {
             ResolutionHelper.setScaleOverride(ResolutionHelper.getCurrentScaleOverride());
             ScaledResolution resolution = new ScaledResolution(mc);
             mouseX = Mouse.getX() * resolution.getScaledWidth() / mc.displayWidth;
@@ -70,7 +73,7 @@ public class ForgeHooksClientMixin {
     @ModifyVariable(method = "drawScreen", at = @At("HEAD"), ordinal = 1, remap = false)
     private static int patcher$modifyY(int mouseY) {
         Minecraft mc = Minecraft.getMinecraft();
-        if (mc.thePlayer != null && mc.currentScreen instanceof GuiContainer) {
+        if (OmniClient.getPlayer() != null && mc.currentScreen instanceof GuiContainer) {
             ResolutionHelper.setScaleOverride(ResolutionHelper.getCurrentScaleOverride());
             ScaledResolution resolution = new ScaledResolution(mc);
             int height = resolution.getScaledHeight();
@@ -80,3 +83,4 @@ public class ForgeHooksClientMixin {
         return mouseY;
     }
 }
+//#endif
