@@ -1,3 +1,4 @@
+//#if FORGE
 package org.polyfrost.betterscreens.mixins;
 
 import net.minecraft.client.Minecraft;
@@ -80,3 +81,4 @@ public class ForgeHooksClientMixin {
         return mouseY;
     }
 }
+//#endif

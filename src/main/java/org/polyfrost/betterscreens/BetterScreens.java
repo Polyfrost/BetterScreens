@@ -3,14 +3,13 @@ package org.polyfrost.betterscreens;
 //#if FABRIC
 //$$ import net.fabricmc.api.ModInitializer;
 //#elseif FORGE
-
-import com.mojang.brigadier.arguments.StringArgumentType;
-import dev.deftu.omnicore.api.client.chat.OmniClientChat;
-import dev.deftu.omnicore.api.client.commands.OmniClientCommands;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 //#endif
 
+import com.mojang.brigadier.arguments.StringArgumentType;
+import dev.deftu.omnicore.api.client.chat.OmniClientChat;
+import dev.deftu.omnicore.api.client.commands.OmniClientCommands;
 import org.polyfrost.betterscreens.config.BetterScreensConfig;
 import org.polyfrost.oneconfig.api.ui.v1.Notifications;
 
